@@ -1,0 +1,344 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+@plugin "daisyui" {
+  themes: fireship --default, fireship-light;
+}
+
+
+/* ========================================
+   FireShip DaisyUI Custom Themes
+   ======================================== */
+
+/* Dark Theme (기본) - DataFast 스타일 */
+[data-theme="fireship"] {
+  --color-base-100: #111111;
+  --color-base-200: #1a1a1a;
+  --color-base-300: #222222;
+  --color-base-content: #e8e6ef;
+
+  --color-primary: #D4654A;
+  --color-primary-content: #ffffff;
+
+  --color-secondary: #b8a9c9;
+  --color-secondary-content: #111111;
+
+  --color-accent: #27c93f;
+  --color-accent-content: #111111;
+
+  --color-neutral: #2a2a2a;
+  --color-neutral-content: #a0a0a0;
+
+  --color-info: #3b82f6;
+  --color-info-content: #ffffff;
+  --color-success: #27c93f;
+  --color-success-content: #131118;
+  --color-warning: #D4654A;
+  --color-warning-content: #ffffff;
+  --color-error: #ef4444;
+  --color-error-content: #ffffff;
+
+  --rounded-box: 1rem;
+  --rounded-btn: 0.75rem;
+  --rounded-badge: 9999px;
+  --animation-btn: 0.2s;
+  --animation-input: 0.2s;
+  --btn-focus-scale: 0.97;
+  --border-btn: 1px;
+  --tab-border: 1px;
+  --tab-radius: 0.5rem;
+
+  /* shadcn 호환 매핑 */
+  --background: #111111;
+  --foreground: #e8e6ef;
+  --card: #1a1a1a;
+  --card-foreground: #e8e6ef;
+  --popover: #1a1a1a;
+  --popover-foreground: #e8e6ef;
+  --primary: #D4654A;
+  --primary-foreground: #ffffff;
+  --secondary: #222222;
+  --secondary-foreground: #e8e6ef;
+  --muted: #222222;
+  --muted-foreground: #a0a0a0;
+  --accent: #222222;
+  --accent-foreground: #e8e6ef;
+  --destructive: #ef4444;
+  --border: #2a2a2a;
+  --input: #2a2a2a;
+  --ring: #D4654A;
+  --chart-1: #D4654A;
+  --chart-2: #27c93f;
+  --chart-3: #3b82f6;
+  --chart-4: #b8a9c9;
+  --chart-5: #ef4444;
+  --sidebar: #1a1a1a;
+  --sidebar-foreground: #e8e6ef;
+  --sidebar-primary: #D4654A;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #222222;
+  --sidebar-accent-foreground: #e8e6ef;
+  --sidebar-border: #2a2a2a;
+  --sidebar-ring: #D4654A;
+}
+
+/* Light Theme - DataFast 스타일 */
+[data-theme="fireship-light"] {
+  --color-base-100: #f8f7fc;
+  --color-base-200: #efedf5;
+  --color-base-300: #e0dde9;
+  --color-base-content: #1a1828;
+
+  --color-primary: #D4654A;
+  --color-primary-content: #ffffff;
+
+  --color-secondary: #b8a9c9;
+  --color-secondary-content: #1a1828;
+
+  --color-accent: #27c93f;
+  --color-accent-content: #ffffff;
+
+  --color-neutral: #d0cede;
+  --color-neutral-content: #3f3d4e;
+
+  --color-info: #3b82f6;
+  --color-info-content: #ffffff;
+  --color-success: #27c93f;
+  --color-success-content: #ffffff;
+  --color-warning: #D4654A;
+  --color-warning-content: #ffffff;
+  --color-error: #ef4444;
+  --color-error-content: #ffffff;
+
+  --rounded-box: 1rem;
+  --rounded-btn: 0.75rem;
+  --rounded-badge: 9999px;
+
+  /* shadcn 호환 매핑 */
+  --background: #f8f7fc;
+  --foreground: #1a1828;
+  --card: #efedf5;
+  --card-foreground: #1a1828;
+  --popover: #efedf5;
+  --popover-foreground: #1a1828;
+  --primary: #D4654A;
+  --primary-foreground: #ffffff;
+  --secondary: #e0dde9;
+  --secondary-foreground: #1a1828;
+  --muted: #e0dde9;
+  --muted-foreground: #6b6880;
+  --accent: #e0dde9;
+  --accent-foreground: #1a1828;
+  --destructive: #ef4444;
+  --border: #d0cede;
+  --input: #d0cede;
+  --ring: #D4654A;
+  --chart-1: #D4654A;
+  --chart-2: #27c93f;
+  --chart-3: #3b82f6;
+  --chart-4: #b8a9c9;
+  --chart-5: #ef4444;
+  --sidebar: #efedf5;
+  --sidebar-foreground: #1a1828;
+  --sidebar-primary: #D4654A;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e0dde9;
+  --sidebar-accent-foreground: #1a1828;
+  --sidebar-border: #d0cede;
+  --sidebar-ring: #D4654A;
+}
+
+/* ========================================
+   shadcn/ui Compatibility Layer
+   기존 shadcn 컴포넌트가 DaisyUI와 공존하도록 매핑
+   ======================================== */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-dm-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+}
+
+:root {
+  --radius: 0.625rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* ========================================
+   Custom Animation Utilities
+   ======================================== */
+@layer utilities {
+  /* Button hover effects */
+  .btn-hover-lift {
+    @apply transition-all duration-200 ease-out;
+  }
+  .btn-hover-lift:hover {
+    @apply -translate-y-0.5 shadow-lg;
+  }
+  .btn-hover-lift:active {
+    @apply translate-y-0 shadow-md;
+  }
+
+  /* Card hover effects */
+  .card-hover {
+    @apply transition-all duration-300 ease-out;
+  }
+  .card-hover:hover {
+    @apply -translate-y-1 shadow-xl;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r;
+  }
+
+  /* Smooth page transitions */
+  .page-transition {
+    @apply transition-opacity duration-300 ease-in-out;
+  }
+
+  /* Fade in animation */
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  /* Slide up animation */
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out forwards;
+  }
+
+  /* Scale in animation */
+  .animate-scale-in {
+    animation: scaleIn 0.3s ease-out forwards;
+  }
+
+  /* Stagger children animations */
+  .stagger-1 {
+    animation-delay: 0.1s;
+  }
+  .stagger-2 {
+    animation-delay: 0.2s;
+  }
+  .stagger-3 {
+    animation-delay: 0.3s;
+  }
+  .stagger-4 {
+    animation-delay: 0.4s;
+  }
+  .stagger-5 {
+    animation-delay: 0.5s;
+  }
+
+  /* Pulse glow effect */
+  .glow-pulse {
+    animation: glowPulse 2s ease-in-out infinite;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes glowPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 5px color-mix(in oklch, var(--color-primary) 40%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 20px color-mix(in oklch, var(--color-primary) 70%, transparent);
+  }
+}
+
+/* Portfolio marquee */
+@keyframes marquee-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes marquee-right {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 30s linear infinite;
+}
+.animate-marquee-right {
+  animation: marquee-right 30s linear infinite;
+}
+
+.animate-marquee-left:hover,
+.animate-marquee-right:hover {
+  animation-play-state: paused;
+}
