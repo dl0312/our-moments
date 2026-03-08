@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
 import { routing } from "@/i18n/routing";
 import { sendWelcomeEmail } from "@/services/email/actions";
+import { isOnboardingCompleted } from "@/lib/profile/optionalProfile";
 
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
@@ -17,9 +18,6 @@ export async function GET(request: Request) {
 
   // if "next" is in param, use it as the redirect URL
   const next = searchParams.get("next") ?? "/dashboard";
-
-  // Ensure the redirect path is localized
-  const localizedNext = `/${locale}${next.startsWith("/") ? next : `/${next}`}`;
 
   // Magic Link는 code 파라미터를 사용
   if (code) {
@@ -51,6 +49,10 @@ export async function GET(request: Request) {
           locale,
         }).catch((err) => console.error("Welcome email failed:", err));
       }
+
+      const needsOnboarding = !isOnboardingCompleted(user.user_metadata);
+      const redirectPath = needsOnboarding ? "/onboarding" : next;
+      const localizedNext = `/${locale}${redirectPath.startsWith("/") ? redirectPath : `/${redirectPath}`}`;
 
       const forwardedHost = request.headers.get("x-forwarded-host");
       const isLocalEnv = process.env.NODE_ENV === "development";

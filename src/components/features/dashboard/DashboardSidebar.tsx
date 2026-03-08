@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  Home,
   Settings,
   CreditCard,
   LogOut,
@@ -11,6 +10,8 @@ import {
   LayoutDashboard,
   BellRing,
   Sparkles,
+  BookHeart,
+  Plus,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -74,11 +75,11 @@ export function DashboardSidebar({
               href="/"
               className="hover:opacity-80 transition-opacity flex items-center gap-2"
             >
-              <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-primary to-primary/70 flex items-center justify-center text-primary-content font-bold text-lg shadow-lg shadow-primary/20">
-                S
+              <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-rose-500 to-amber-400 flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-rose-500/20">
+                M
               </div>
               <span className="text-xl font-bold text-base-content">
-                SaaS Kit
+                Our Moments
               </span>
             </Link>
           )}
@@ -181,10 +182,10 @@ export function DashboardSidebar({
               >
                 <div className="p-6 border-b border-base-300">
                   <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-primary to-primary/70 flex items-center justify-center text-primary-content font-bold text-lg shadow-lg">
-                      S
+                    <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-rose-500 to-amber-400 flex items-center justify-center text-white font-bold text-lg shadow-lg">
+                      M
                     </div>
-                    <span className="text-xl font-bold">SaaS Kit</span>
+                    <span className="text-xl font-bold">Our Moments</span>
                   </div>
                 </div>
                 <nav className="p-4 space-y-2">
@@ -209,9 +210,7 @@ export function DashboardSidebar({
               </SheetContent>
             </Sheet>
 
-            <h1 className="text-lg font-semibold">
-              {t("dashboard")}
-            </h1>
+            <h1 className="text-lg font-semibold">{t("myMoments")}</h1>
           </div>
         </header>
 
@@ -235,7 +234,8 @@ function SidebarNav({
   const t = useTranslations("Dashboard.sidebar");
 
   const links = [
-    { href: "/dashboard", label: t("dashboard"), icon: Home },
+    { href: "/moments", label: t("myMoments"), icon: BookHeart, section: "stories" },
+    { href: "/create", label: t("newStory"), icon: Plus, section: "stories" },
     { href: "/ai", label: t("aiStudio"), icon: Sparkles },
     { href: "/settings", label: t("settings"), icon: Settings },
     { href: "/subscription", label: t("subscription"), icon: CreditCard },
@@ -257,7 +257,7 @@ function SidebarNav({
           pathname === link.href || pathname.startsWith(link.href + "/");
         return (
           <Button
-            key={link.href}
+            key={`${link.href}-${link.label}`}
             variant="ghost"
             className={cn(
               "w-full justify-start transition-all duration-200 relative group h-11",

@@ -3,6 +3,7 @@ import { google } from "@ai-sdk/google";
 import { NextResponse } from "next/server";
 import { createClient } from "@/utils/supabase/server";
 import { uploadToSupabase } from "@/lib/ai/storage";
+import { buildProfilePromptPrefix } from "@/lib/profile/optionalProfile";
 
 export const maxDuration = 120;
 
@@ -24,9 +25,25 @@ export async function POST(req: Request) {
       );
     }
 
+    const { data: profileRow } = await supabase
+      .from("users")
+      .select("full_name, gender, age, mbti")
+      .eq("id", user.id)
+      .maybeSingle();
+
+    const profilePromptPrefix = buildProfilePromptPrefix({
+      fullName: profileRow?.full_name ?? null,
+      gender: profileRow?.gender ?? null,
+      age: profileRow?.age ?? null,
+      mbti: profileRow?.mbti ?? null,
+    });
+    const personalizedPrompt = profilePromptPrefix
+      ? `${profilePromptPrefix}\nUser request: ${prompt}`
+      : prompt;
+
     const { image } = await generateImage({
       model: google.image("gemini-2.0-flash-exp"),
-      prompt,
+      prompt: personalizedPrompt,
     });
 
     const base64 = image.base64;
@@ -41,7 +58,7 @@ export async function POST(req: Request) {
     return NextResponse.json({
       base64,
       url,
-      prompt,
+      prompt: personalizedPrompt,
       createdAt: new Date().toISOString(),
     });
   } catch (error) {

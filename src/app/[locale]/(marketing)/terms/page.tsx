@@ -8,7 +8,7 @@ export async function generateMetadata({
 }) {
   const t = await getTranslations({ locale, namespace: "Legal" });
   return {
-    title: `${t("termsTitle")} - SaaS Kit`,
+    title: `${t("termsTitle")} - Our Moments`,
   };
 }
 
@@ -25,7 +25,7 @@ export default async function TermsPage() {
 
           <h2>1. {t("terms.introduction")}</h2>
           <p>
-            Welcome to SaaS Kit. By accessing our website, you agree to be bound
+            Welcome to Our Moments. By accessing our website, you agree to be bound
             by these Terms of Service. (This is a mockup text for demonstration
             purposes).
           </p>

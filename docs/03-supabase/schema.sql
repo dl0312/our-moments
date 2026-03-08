@@ -9,10 +9,17 @@ CREATE TABLE IF NOT EXISTS public.users (
   id UUID REFERENCES auth.users(id) ON DELETE CASCADE PRIMARY KEY,
   email TEXT UNIQUE NOT NULL,
   full_name TEXT,
+  gender TEXT,
+  age INT,
+  mbti TEXT,
   avatar_url TEXT,
   created_at TIMESTAMPTZ DEFAULT NOW(),
   updated_at TIMESTAMPTZ DEFAULT NOW()
 );
+
+ALTER TABLE public.users ADD COLUMN IF NOT EXISTS gender TEXT;
+ALTER TABLE public.users ADD COLUMN IF NOT EXISTS age INT;
+ALTER TABLE public.users ADD COLUMN IF NOT EXISTS mbti TEXT;
 
 -- RLS 활성화
 ALTER TABLE public.users ENABLE ROW LEVEL SECURITY;
@@ -30,16 +37,22 @@ CREATE POLICY "Users can update own profile" ON public.users
 CREATE OR REPLACE FUNCTION public.handle_new_user()
 RETURNS TRIGGER AS $$
 BEGIN
-  INSERT INTO public.users (id, email, full_name, avatar_url)
+  INSERT INTO public.users (id, email, full_name, gender, age, mbti, avatar_url)
   VALUES (
     NEW.id,
     NEW.email,
     COALESCE(NEW.raw_user_meta_data->>'full_name', NEW.raw_user_meta_data->>'name'),
+    NEW.raw_user_meta_data->>'gender',
+    NULLIF(NEW.raw_user_meta_data->>'age', '')::INT,
+    NEW.raw_user_meta_data->>'mbti',
     NEW.raw_user_meta_data->>'avatar_url'
   )
   ON CONFLICT (id) DO UPDATE SET
     email = EXCLUDED.email,
     full_name = COALESCE(EXCLUDED.full_name, public.users.full_name),
+    gender = COALESCE(EXCLUDED.gender, public.users.gender),
+    age = COALESCE(EXCLUDED.age, public.users.age),
+    mbti = COALESCE(EXCLUDED.mbti, public.users.mbti),
     avatar_url = COALESCE(EXCLUDED.avatar_url, public.users.avatar_url),
     updated_at = NOW();
   RETURN NEW;
@@ -53,11 +66,14 @@ CREATE TRIGGER on_auth_user_created
   FOR EACH ROW EXECUTE FUNCTION public.handle_new_user();
 
 -- 기존 auth.users 데이터를 public.users로 마이그레이션 (1회성)
-INSERT INTO public.users (id, email, full_name, avatar_url)
+INSERT INTO public.users (id, email, full_name, gender, age, mbti, avatar_url)
 SELECT 
   id,
   email,
   COALESCE(raw_user_meta_data->>'full_name', raw_user_meta_data->>'name'),
+  raw_user_meta_data->>'gender',
+  NULLIF(raw_user_meta_data->>'age', '')::INT,
+  raw_user_meta_data->>'mbti',
   raw_user_meta_data->>'avatar_url'
 FROM auth.users
 ON CONFLICT (id) DO NOTHING;

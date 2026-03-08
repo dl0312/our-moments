@@ -8,7 +8,7 @@ export async function generateMetadata({
 }) {
   const t = await getTranslations({ locale, namespace: "Legal" });
   return {
-    title: `${t("privacyTitle")} - SaaS Kit`,
+    title: `${t("privacyTitle")} - Our Moments`,
   };
 }
 

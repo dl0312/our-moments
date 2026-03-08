@@ -53,8 +53,8 @@ export default async function BlogIndexPage({
             </h1>
             <p className="text-xl text-base-content/50 max-w-2xl mx-auto leading-relaxed">
               {locale === "ko"
-                ? "SaaS 구축, 디자인, 그리고 성장에 관한 이야기를 나눕니다."
-                : "Thoughts, stories and ideas about building SaaS and design."}
+                ? "추억, 모먼츠, 그리고 소중한 순간에 관한 이야기를 나눕니다."
+                : "Thoughts, moments and ideas about memories and storytelling."}
             </p>
           </div>
         </ScrollAnimation>
@@ -138,7 +138,7 @@ export default async function BlogIndexPage({
       {/* Footer */}
       <footer className="py-12 border-t border-base-300 bg-base-100">
         <div className="container mx-auto px-4 text-center text-base-content/50 text-sm">
-          <p>© 2025 SaaS Kit. Built for creators.</p>
+          <p>© {new Date().getFullYear()} Our Moments</p>
         </div>
       </footer>
     </div>

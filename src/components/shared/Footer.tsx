@@ -59,8 +59,8 @@ export function Footer() {
       </nav>
       <aside>
         <p>
-          Copyright © {new Date().getFullYear()} - All rights reserved by SaaS
-          Starter Kit
+          Copyright © {new Date().getFullYear()} - All rights reserved by Our
+          Moment
         </p>
       </aside>
     </footer>

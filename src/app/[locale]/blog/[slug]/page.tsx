@@ -121,7 +121,7 @@ export default async function BlogPostPage({
       {/* Footer */}
       <footer className="py-12 border-t border-base-300">
         <div className="container mx-auto px-4 text-center text-base-content/70">
-          <p>© 2025 SaaS Kit. Built with ❤️ for indie hackers.</p>
+          <p>© {new Date().getFullYear()} Our Moments</p>
         </div>
       </footer>
     </div>

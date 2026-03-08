@@ -1,5 +1,12 @@
 import { Toaster } from "@/components/ui/sonner";
-import { DM_Sans, Geist_Mono } from "next/font/google";
+import {
+  Geist_Mono,
+  Nanum_Gothic,
+  Nanum_Pen_Script,
+  Noto_Sans_KR,
+  Noto_Serif_KR,
+  Gaegu,
+} from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -12,22 +19,46 @@ import { ClientWidgets } from "@/components/shared/ClientWidgets";
 import { ChatWidgetWrapper } from "@/components/chatbot/ChatWidgetWrapper";
 import { AnalyticsProvider } from "@/components/shared/AnalyticsProvider";
 
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+const notoSansKr = Noto_Sans_KR({
+  variable: "--font-noto-sans-kr",
+  subsets: ["korean"],
+  weight: ["400", "500", "700"],
+});
+
+const notoSerifKr = Noto_Serif_KR({
+  variable: "--font-noto-serif-kr",
+  subsets: ["korean"],
+  weight: ["400", "700"],
+});
+
+const nanumGothic = Nanum_Gothic({
+  variable: "--font-nanum-gothic",
+  subsets: ["korean"],
+  weight: ["400", "700", "800"],
+});
+
+const nanumPen = Nanum_Pen_Script({
+  variable: "--font-nanum-pen",
+  subsets: ["korean"],
+  weight: "400",
+});
+
+const gaegu = Gaegu({
+  variable: "--font-gaegu",
+  subsets: ["korean"],
+  weight: ["400", "700"],
 });
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("Metadata");
   return {
     title: {
-      template: "%s | SaaS Starter Kit",
+      template: "%s | Our Moments",
       default: t("title"),
     },
     description: t("description"),
@@ -64,7 +95,7 @@ export default async function LocaleLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "WebSite",
-              name: "Global SaaS Starter Kit",
+              name: "Our Moments",
               url: process.env.NEXT_PUBLIC_APP_URL || "https://your-domain.com",
             }),
           }}
@@ -75,7 +106,7 @@ export default async function LocaleLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Organization",
-              name: "Global SaaS Starter Kit",
+              name: "Our Moments",
               url: process.env.NEXT_PUBLIC_APP_URL || "https://your-domain.com",
               logo: `${process.env.NEXT_PUBLIC_APP_URL || "https://your-domain.com"}/og-image.png`,
             }),
@@ -83,7 +114,7 @@ export default async function LocaleLayout({
         />
       </head>
       <body
-        className={`${dmSans.variable} ${geistMono.variable} font-sans antialiased`}
+        className={`${geistMono.variable} ${notoSansKr.variable} ${notoSerifKr.variable} ${nanumGothic.variable} ${nanumPen.variable} ${gaegu.variable} font-sans antialiased`}
       >
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider

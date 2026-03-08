@@ -1,0 +1,414 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Our Moments Document",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "theme",
+    "blocks"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "template",
+        "blank",
+        "ai"
+      ]
+    },
+    "purpose": {
+      "type": "string"
+    },
+    "theme": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "palette": {
+          "type": "object",
+          "properties": {
+            "background": {
+              "type": "string"
+            },
+            "surface": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            },
+            "accent": {
+              "type": "string"
+            }
+          }
+        },
+        "typography": {
+          "type": "object",
+          "properties": {
+            "titleFont": {
+              "type": "string"
+            },
+            "bodyFont": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "cover": {
+      "type": "object",
+      "properties": {
+        "imageUrl": {
+          "type": "string"
+        },
+        "headline": {
+          "type": "string"
+        },
+        "subheadline": {
+          "type": "string"
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "isPublished": {
+          "type": "boolean"
+        },
+        "devicePreset": {
+          "type": "string",
+          "enum": [
+            "mobile",
+            "desktop",
+            "tv",
+            "auto"
+          ]
+        }
+      }
+    },
+    "blocks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/block"
+      }
+    }
+  },
+  "$defs": {
+    "block": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "content"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "polaroid",
+            "messenger",
+            "message",
+            "gallery",
+            "chapter",
+            "ending",
+            "timeline",
+            "letter",
+            "map",
+            "voice",
+            "count",
+            "playlist"
+          ]
+        },
+        "hidden": {
+          "type": "boolean",
+          "default": false
+        },
+        "durationMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "style": {
+          "type": "object",
+          "properties": {
+            "variant": {
+              "type": "string"
+            },
+            "align": {
+              "type": "string",
+              "enum": [
+                "left",
+                "center",
+                "right"
+              ]
+            },
+            "background": {
+              "type": "string"
+            },
+            "textColor": {
+              "type": "string"
+            }
+          }
+        },
+        "content": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/polaroidContent"
+            },
+            {
+              "$ref": "#/$defs/messengerContent"
+            },
+            {
+              "$ref": "#/$defs/messageContent"
+            },
+            {
+              "$ref": "#/$defs/galleryContent"
+            },
+            {
+              "$ref": "#/$defs/chapterContent"
+            },
+            {
+              "$ref": "#/$defs/endingContent"
+            },
+            {
+              "$ref": "#/$defs/timelineContent"
+            },
+            {
+              "$ref": "#/$defs/letterContent"
+            },
+            {
+              "$ref": "#/$defs/mapContent"
+            },
+            {
+              "$ref": "#/$defs/voiceContent"
+            },
+            {
+              "$ref": "#/$defs/countContent"
+            },
+            {
+              "$ref": "#/$defs/playlistContent"
+            }
+          ]
+        }
+      }
+    },
+    "polaroidContent": {
+      "type": "object",
+      "properties": {
+        "imageUrl": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        }
+      }
+    },
+    "messengerContent": {
+      "type": "object",
+      "properties": {
+        "participants": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "messages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "sender": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "time": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "messageContent": {
+      "type": "object",
+      "properties": {
+        "headline": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        }
+      }
+    },
+    "galleryContent": {
+      "type": "object",
+      "properties": {
+        "images": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "caption": {
+          "type": "string"
+        },
+        "layout": {
+          "type": "string"
+        }
+      }
+    },
+    "chapterContent": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        }
+      }
+    },
+    "endingContent": {
+      "type": "object",
+      "properties": {
+        "headline": {
+          "type": "string"
+        },
+        "subheadline": {
+          "type": "string"
+        },
+        "backgroundImageUrl": {
+          "type": "string"
+        }
+      }
+    },
+    "timelineContent": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "date": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "letterContent": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string"
+        }
+      }
+    },
+    "mapContent": {
+      "type": "object",
+      "properties": {
+        "placeName": {
+          "type": "string"
+        },
+        "address": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        },
+        "mapImageUrl": {
+          "type": "string"
+        }
+      }
+    },
+    "voiceContent": {
+      "type": "object",
+      "properties": {
+        "audioUrl": {
+          "type": "string"
+        },
+        "caption": {
+          "type": "string"
+        }
+      }
+    },
+    "countContent": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number"
+        },
+        "suffix": {
+          "type": "string"
+        }
+      }
+    },
+    "playlistContent": {
+      "type": "object",
+      "properties": {
+        "tracks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "artist": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

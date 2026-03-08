@@ -8,7 +8,7 @@ interface JsonLdProps {
 // 기본 Organization 데이터
 const defaultOrganization = {
   "@type": "Organization",
-  name: "Global SaaS Starter Kit",
+  name: "Our Moments",
   url: process.env.NEXT_PUBLIC_APP_URL || "https://your-domain.com",
   logo: `${process.env.NEXT_PUBLIC_APP_URL || "https://your-domain.com"}/logo.png`,
   contactPoint: {
@@ -21,7 +21,7 @@ const defaultOrganization = {
 // 기본 WebSite 데이터
 const defaultWebSite = {
   "@type": "WebSite",
-  name: "Global SaaS Starter Kit",
+  name: "Our Moments",
   url: process.env.NEXT_PUBLIC_APP_URL || "https://your-domain.com",
   potentialAction: {
     "@type": "SearchAction",
@@ -33,10 +33,10 @@ const defaultWebSite = {
   },
 };
 
-// SaaS 애플리케이션 데이터
+// 애플리케이션 데이터
 const defaultSoftwareApplication = {
   "@type": "SoftwareApplication",
-  name: "Global SaaS Starter Kit",
+  name: "Our Moments",
   applicationCategory: "BusinessApplication",
   operatingSystem: "Web",
   offers: {

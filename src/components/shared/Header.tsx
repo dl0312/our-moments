@@ -46,11 +46,11 @@ export function Header() {
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-primary to-primary/70 flex items-center justify-center text-primary-content font-bold text-sm shadow-lg shadow-primary/20">
-              S
+            <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-rose-500 to-amber-400 flex items-center justify-center text-white font-bold text-sm shadow-lg shadow-rose-500/20">
+              M
             </div>
             <span className="text-xl font-bold text-base-content">
-              SaaS Kit
+              Our Moments
             </span>
           </Link>
 

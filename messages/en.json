@@ -9,8 +9,8 @@
     "dashboard": "Dashboard"
   },
   "Metadata": {
-    "title": "SaaS Starter Kit",
-    "description": "The Ultimate Next.js SaaS Boilerplate"
+    "title": "Our Moments",
+    "description": "Turn your precious memories into touching moments"
   },
   "HomePage": {
     "badge": "New in 2025",
@@ -239,6 +239,49 @@
     "tryDemoMode": "Try Demo Mode",
     "invalidEmail": "Invalid email address"
   },
+  "Onboarding": {
+    "badge": "Optional Profile",
+    "optional": "All fields are optional",
+    "title": "Complete your profile",
+    "description": "This takes less than a minute, and you can edit everything later in settings.",
+    "usageTitle": "How this is used",
+    "usageNotice": "Your profile helps personalize moments composition and AI output to fit your style.",
+    "saveError": "Something went wrong while saving. Please try again.",
+    "save": "Save and continue",
+    "skip": "Skip for now",
+    "sections": {
+      "basic": "Basic Information",
+      "preference": "Personalization"
+    },
+    "fields": {
+      "name": {
+        "label": "Name",
+        "placeholder": "e.g. Alex",
+        "helper": "May be used in moment titles and starter copy."
+      },
+      "gender": {
+        "label": "Gender",
+        "placeholder": "Prefer not to choose",
+        "helper": "Used to make AI wording feel more natural.",
+        "options": {
+          "female": "Female",
+          "male": "Male",
+          "nonBinary": "Non-binary",
+          "preferNotToSay": "Prefer not to say"
+        }
+      },
+      "age": {
+        "label": "Age",
+        "placeholder": "e.g. 29",
+        "helper": "Helps suggest tone and expression that fits your age group."
+      },
+      "mbti": {
+        "label": "MBTI",
+        "placeholder": "Prefer not to choose",
+        "helper": "Used for tone and copy personalization."
+      }
+    }
+  },
   "Subscription": {
     "paymentFailedTitle": "Payment Failed",
     "paymentFailedDescription": "Your payment couldn't be processed. Please update your card within {days} days to avoid service interruption.",
@@ -323,11 +366,14 @@
       "deleteTitle": "Delete Account",
       "deleteWarning": "Once you delete your account, there is no going back. Please be certain.",
       "deleteButton": "Delete Account"
-    }
+    },
+    "demoModeMessage": "Settings cannot be changed in demo mode."
   },
   "Dashboard": {
     "sidebar": {
       "dashboard": "Dashboard",
+      "myMoments": "My Moments",
+      "newStory": "New Moment",
       "settings": "Settings",
       "subscription": "Subscription",
       "logout": "Logout",
@@ -598,6 +644,234 @@
       "getDiscount": "Get $100 Off",
       "purchase": "Buy Now"
     }
+  },
+  "Story": {
+    "myStories": "My Moments",
+    "newStory": "Create New Moment",
+    "noStories": "No moments yet",
+    "noStoriesDescription": "Turn your precious memories into a beautiful moment",
+    "draft": "Draft",
+    "published": "Published",
+    "delete": "Delete",
+    "duplicate": "Duplicate",
+    "present": "Present",
+    "edit": "Edit",
+    "deleteConfirm": "Delete this moment?",
+    "deleteConfirmDescription": "This action cannot be undone.",
+    "cancel": "Cancel",
+    "confirmDelete": "Delete",
+    "lastEdited": "Last edited",
+    "share": "Share",
+    "qrCode": "QR Code",
+    "qrTitle": "Share QR Code",
+    "qrDescription": "Scan with your mobile camera to open this moment instantly.",
+    "copyLink": "Copy Link",
+    "downloadQr": "Download QR",
+    "linkCopied": "Link copied!"
+  },
+  "Create": {
+    "title": "Create New Moment",
+    "subtitle": "Turn your precious memories into a touching moment",
+    "template": {
+      "title": "Start with Template",
+      "description": "Get started quickly with a pre-designed template"
+    },
+    "blank": {
+      "title": "Blank Canvas",
+      "description": "Build from scratch"
+    },
+    "ai": {
+      "title": "AI Generated",
+      "description": "Add photos and text, AI will compose your moment"
+    },
+    "aiWizard": {
+      "title": "Create AI Moment",
+      "subtitle": "Answer a few questions and AI will create a touching moment for you",
+      "back": "Back",
+      "next": "Next",
+      "step": "Step {current}/{total}",
+      "purpose": {
+        "title": "What kind of moment are you creating?",
+        "proposal": "Proposal",
+        "birthday": "Birthday",
+        "anniversary": "Anniversary",
+        "travel": "Travel",
+        "gratitude": "Gratitude",
+        "other": "Other"
+      },
+      "recipient": {
+        "title": "Who is this moment for?",
+        "nameLabel": "Name",
+        "namePlaceholder": "Enter the recipient's name",
+        "dateLabel": "Special Date",
+        "datePlaceholder": "Select a date (optional)"
+      },
+      "mood": {
+        "title": "What atmosphere do you want?",
+        "romantic": "Romantic",
+        "romanticDesc": "Poetic and sweet",
+        "fun": "Fun",
+        "funDesc": "Playful and energetic",
+        "elegant": "Elegant",
+        "elegantDesc": "Refined and sophisticated",
+        "warm": "Warm",
+        "warmDesc": "Cozy and comfortable",
+        "nostalgic": "Nostalgic",
+        "nostalgicDesc": "Filled with memories"
+      },
+      "details": {
+        "title": "Anything else to share?",
+        "placeholder": "Share memories together, things they love, messages you want to convey...",
+        "generate": "Generate with AI",
+        "usageInfo": "AI generations this month: {used}/{limit}",
+        "usageUnlimited": "AI generations: Unlimited",
+        "upgradeNeeded": "You've used all your AI generations",
+        "upgradeCTA": "Upgrade plan"
+      },
+      "generating": {
+        "title": "Creating your moment",
+        "step1": "Composing the story...",
+        "step2": "Arranging blocks...",
+        "step3": "Applying theme...",
+        "step4": "Finishing touches..."
+      },
+      "preview": {
+        "title": "Your AI Moment",
+        "subtitle": "If you like it, start editing. You can customize everything in the editor.",
+        "accept": "Start with this",
+        "regenerate": "Regenerate",
+        "blocks": "{count} blocks"
+      },
+      "error": {
+        "generationFailed": "Failed to generate moment. Please try again.",
+        "limitReached": "You've exceeded your monthly AI generation limit."
+      }
+    }
+  },
+  "Templates": {
+    "title": "Templates",
+    "subtitle": "Start with a beautiful template",
+    "all": "All",
+    "anniversary": "Anniversary",
+    "proposal": "Proposal",
+    "birthday": "Birthday",
+    "travel": "Travel",
+    "general": "General",
+    "useTemplate": "Use this template",
+    "preview": "Preview",
+    "noTemplates": "No templates available yet"
+  },
+  "Editor": {
+    "untitled": "Untitled Moment",
+    "save": "Save",
+    "saving": "Saving...",
+    "saved": "Saved",
+    "undo": "Undo",
+    "redo": "Redo",
+    "preview": "Preview",
+    "publish": "Publish",
+    "unpublish": "Unpublish",
+    "addBlock": "Add Block",
+    "blocks": "Blocks",
+    "settings": "Settings",
+    "theme": "Theme",
+    "contentSettings": "Block Settings",
+    "deleteBlock": "Delete Block",
+    "duplicateBlock": "Duplicate Block",
+    "hideBlock": "Hide Block",
+    "showBlock": "Show Block",
+    "blockTypes": {
+      "polaroid": "Polaroid",
+      "messenger": "Messenger",
+      "message": "Message",
+      "gallery": "Gallery",
+      "chapter": "Chapter",
+      "ending": "Ending",
+      "timeline": "Timeline",
+      "letter": "Letter",
+      "map": "Map",
+      "voice": "Voice",
+      "count": "Count",
+      "playlist": "Playlist",
+      "ringbox": "Ring Box"
+    },
+    "polaroid": {
+      "uploadImage": "Upload Photo",
+      "caption": "Caption",
+      "date": "Date"
+    },
+    "messenger": {
+      "participants": "Participants",
+      "addMessage": "Add Message",
+      "sender": "Sender",
+      "message": "Message",
+      "time": "Time"
+    },
+    "message": {
+      "headline": "Headline",
+      "body": "Body"
+    },
+    "gallery": {
+      "uploadImages": "Upload Photos",
+      "caption": "Caption",
+      "layout": "Layout"
+    },
+    "chapter": {
+      "title": "Title",
+      "subtitle": "Subtitle",
+      "date": "Date"
+    },
+    "ending": {
+      "headline": "Headline",
+      "subheadline": "Subheadline",
+      "backgroundImage": "Background Image"
+    },
+    "ringbox": {
+      "message": "Message",
+      "messagePlaceholder": "Will you marry me?",
+      "boxColor": "Box Color",
+      "autoOpenDelay": "Auto Open Delay (ms)",
+      "clickToToggle": "Click to open/close"
+    },
+    "globalSettings": {
+      "title": "Global Settings",
+      "selectBlockHint": "Select a block to edit block settings.",
+      "colors": {
+        "title": "Colors",
+        "background": "Background",
+        "surface": "Surface",
+        "cover": "Cover",
+        "text": "Text",
+        "accent": "Accent"
+      },
+      "typography": {
+        "title": "Typography",
+        "titleFont": "Title",
+        "bodyFont": "Body"
+      },
+      "sharePreview": {
+        "title": "Share Preview",
+        "enabled": "Use custom meta tags for messenger sharing",
+        "titlePlaceholder": "Shared card title",
+        "descriptionPlaceholder": "Shared card description",
+        "imagePlaceholder": "Shared card image URL",
+        "uploadImage": "Upload share image",
+        "help": "When enabled, shared previews use this title, description, and image first."
+      }
+    }
+  },
+  "Playback": {
+    "scroll": "Scroll",
+    "autoplay": "Autoplay",
+    "presentation": "Presentation",
+    "close": "Close",
+    "fullscreen": "Fullscreen",
+    "exitFullscreen": "Exit Fullscreen",
+    "devicePreset": "Device",
+    "mobile": "Mobile",
+    "desktop": "Desktop",
+    "tv": "TV",
+    "auto": "Auto"
   },
   "AI": {
     "title": "AI Studio",

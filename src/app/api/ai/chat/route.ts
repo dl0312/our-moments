@@ -1,6 +1,7 @@
 import { streamText, type UIMessage } from "ai";
 import { google } from "@ai-sdk/google";
 import { createClient } from "@/utils/supabase/server";
+import { buildAiProfileContext } from "@/lib/profile/optionalProfile";
 
 /** UIMessage (parts) -> ModelMessage (content) 변환 */
 function toModelMessages(uiMessages: UIMessage[]) {
@@ -26,10 +27,28 @@ export async function POST(req: Request) {
   }
 
   const { messages }: { messages: UIMessage[] } = await req.json();
+  const { data: profileRow } = await supabase
+    .from("users")
+    .select("full_name, gender, age, mbti")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  const profileContext = buildAiProfileContext({
+    fullName: profileRow?.full_name ?? null,
+    gender: profileRow?.gender ?? null,
+    age: profileRow?.age ?? null,
+    mbti: profileRow?.mbti ?? null,
+  });
+  const systemPrompt = [
+    "You are a helpful AI assistant.",
+    profileContext,
+  ]
+    .filter(Boolean)
+    .join("\n\n");
 
   const result = streamText({
     model: google("gemini-2.5-flash"),
-    system: "You are a helpful AI assistant.",
+    system: systemPrompt,
     messages: toModelMessages(messages),
   });
 

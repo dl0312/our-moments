@@ -48,7 +48,7 @@ export default async function AdminSalesPage({
     purchases = Array.from({ length: 5 }).map((_, i) => ({
       id: `demo-sale-${i}`,
       created_at: new Date(Date.now() - 86400000 * i).toISOString(),
-      product_name: "SaaS Starter Kit",
+      product_name: "Our Moments Premium",
       variant_name: "Standard License",
       amount: 4900,
       currency: "USD",

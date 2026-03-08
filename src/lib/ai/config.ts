@@ -1,6 +1,7 @@
 export const AI_MODELS = {
   chat: "gemini-2.5-flash",
   image: "gemini-2.0-flash-exp",
+  storyGeneration: "gemini-2.5-flash",
 } as const;
 
 export const AI_CONFIG = {
@@ -9,6 +10,7 @@ export const AI_CONFIG = {
     image: 120,
     video: 300,
     chatbot: 30,
+    storyGeneration: 90,
   },
   defaults: {
     image: {
